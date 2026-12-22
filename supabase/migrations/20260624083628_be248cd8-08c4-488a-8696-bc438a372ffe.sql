@@ -1,1 +1,0 @@
-ALTER TABLE public.vehicles ADD COLUMN IF NOT EXISTS wheel_plan TEXT;

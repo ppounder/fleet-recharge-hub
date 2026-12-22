@@ -24,15 +24,17 @@ export default function Jobs() {
 
   const isFleetManager = currentRole === "fleet-manager";
 
-  // Both fleet manager and supplier see only active (post-approval) jobs here
-  const baseFiltered = jobs?.filter((j) => activeJobStatuses.includes(j.status as any)) ?? [];
+  // Fleet managers see only approved+ (not closed); other roles see all non-closed
+  const baseFiltered = isFleetManager
+    ? jobs?.filter((j) => activeJobStatuses.includes(j.status as any)) ?? []
+    : jobs?.filter((j) => j.status !== "closed") ?? [];
 
   const filtered = baseFiltered.filter((j) => statusFilter === "all" || j.status === statusFilter);
 
-  const filterStatuses = [...activeJobStatuses];
+  const filterStatuses = isFleetManager ? [...activeJobStatuses] : jobStatusSteps.filter((s) => s !== "closed");
 
 
-  const title = "Jobs";
+  const title = isFleetManager ? "Jobs" : "Bookings and Jobs";
 
   return (
     <AppLayout>

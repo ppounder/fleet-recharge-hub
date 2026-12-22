@@ -9,7 +9,6 @@ import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import Jobs from "./pages/Jobs";
 import Bookings from "./pages/Bookings";
-import Diary from "./pages/Diary";
 import JobDetail from "./pages/JobDetail";
 import Fleet from "./pages/Fleet";
 import Approvals from "./pages/Approvals";
@@ -23,18 +22,11 @@ import WorkCategoriesSettings from "./pages/JobTypesSettings";
 import VatBandsSettings from "./pages/VatBandsSettings";
 import WorkCodesSettings from "./pages/WorkCodesSettings";
 import PartsSettings from "./pages/PartsSettings";
-import IntegrationsSettings from "./pages/IntegrationsSettings";
 import CustomerVehicles from "./pages/CustomerVehicles";
 import CustomerActiveWork from "./pages/CustomerActiveWork";
 import NotFound from "./pages/NotFound";
 import SupplierNetworks from "./pages/SupplierNetworks";
-import Suppliers from "./pages/Suppliers";
-import Workshops from "./pages/Workshops";
-import Technicians from "./pages/Technicians";
-import Customers from "./pages/Customers";
 import AdminPasswordReset from "./pages/AdminPasswordReset";
-import SMR from "./pages/SMR";
-import Parts from "./pages/Parts";
 
 const queryClient = new QueryClient();
 
@@ -57,7 +49,6 @@ const AppRoutes = () => (
     <Route path="/auth" element={<AuthRoute><Auth /></AuthRoute>} />
     <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
     <Route path="/bookings" element={<ProtectedRoute><Bookings /></ProtectedRoute>} />
-    <Route path="/diary" element={<ProtectedRoute><Diary /></ProtectedRoute>} />
     <Route path="/jobs" element={<ProtectedRoute><Jobs /></ProtectedRoute>} />
     <Route path="/jobs/:id" element={<ProtectedRoute><JobDetail /></ProtectedRoute>} />
     <Route path="/fleet" element={<ProtectedRoute><Fleet /></ProtectedRoute>} />
@@ -71,20 +62,14 @@ const AppRoutes = () => (
     <Route path="/settings/work-codes" element={<ProtectedRoute><WorkCodesSettings /></ProtectedRoute>} />
     <Route path="/settings/vat-bands" element={<ProtectedRoute><VatBandsSettings /></ProtectedRoute>} />
     <Route path="/settings/parts" element={<ProtectedRoute><PartsSettings /></ProtectedRoute>} />
-    <Route path="/settings/integrations" element={<ProtectedRoute><IntegrationsSettings /></ProtectedRoute>} />
      <Route path="/vehicles" element={<ProtectedRoute><CustomerVehicles /></ProtectedRoute>} />
      <Route path="/active-work" element={<ProtectedRoute><CustomerActiveWork /></ProtectedRoute>} />
      <Route path="/history" element={<ProtectedRoute><Jobs /></ProtectedRoute>} />
-    <Route path="/suppliers" element={<ProtectedRoute><Suppliers /></ProtectedRoute>} />
-    <Route path="/workshops" element={<ProtectedRoute><Workshops /></ProtectedRoute>} />
-    <Route path="/technicians" element={<ProtectedRoute><Technicians /></ProtectedRoute>} />
-    <Route path="/customers" element={<ProtectedRoute><Customers /></ProtectedRoute>} />
+    <Route path="/suppliers" element={<ProtectedRoute><Reports /></ProtectedRoute>} />
     <Route path="/compliance" element={<ProtectedRoute><Reports /></ProtectedRoute>} />
     <Route path="/commercial-terms" element={<ProtectedRoute><CommercialTerms /></ProtectedRoute>} />
     <Route path="/supplier-networks" element={<ProtectedRoute><SupplierNetworks /></ProtectedRoute>} />
     <Route path="/admin/reset-password" element={<ProtectedRoute><AdminPasswordReset /></ProtectedRoute>} />
-    <Route path="/smr" element={<ProtectedRoute><SMR /></ProtectedRoute>} />
-    <Route path="/parts" element={<ProtectedRoute><Parts /></ProtectedRoute>} />
     <Route path="*" element={<NotFound />} />
   </Routes>
 );

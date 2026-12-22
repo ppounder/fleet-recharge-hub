@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { DatePicker } from "@/components/ui/date-picker";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useUpdateVehicle, Vehicle } from "@/hooks/useVehicles";
@@ -24,7 +23,7 @@ export function EditVehicleDialog({ vehicle, open, onOpenChange }: EditVehicleDi
   const [mileage, setMileage] = useState("");
   const [motDue, setMotDue] = useState("");
   const [nextService, setNextService] = useState("");
-  const [status, setStatus] = useState("on-road");
+  const [status, setStatus] = useState("active");
   const [customerId, setCustomerId] = useState("");
   const updateVehicle = useUpdateVehicle();
   const { data: customers } = useCustomers();
@@ -111,7 +110,7 @@ export function EditVehicleDialog({ vehicle, open, onOpenChange }: EditVehicleDi
               <Select value={status} onValueChange={setStatus}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="on-road">On Road</SelectItem>
+                  <SelectItem value="active">Active</SelectItem>
                   <SelectItem value="off-road">Off Road</SelectItem>
                   <SelectItem value="in-service">In Service</SelectItem>
                   <SelectItem value="disposed">Disposed</SelectItem>
@@ -122,11 +121,11 @@ export function EditVehicleDialog({ vehicle, open, onOpenChange }: EditVehicleDi
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label>MOT Due</Label>
-              <DatePicker value={motDue} onChange={setMotDue} />
+              <Input value={motDue} onChange={(e) => setMotDue(e.target.value)} type="date" />
             </div>
             <div className="space-y-2">
               <Label>Next Service</Label>
-              <DatePicker value={nextService} onChange={setNextService} />
+              <Input value={nextService} onChange={(e) => setNextService(e.target.value)} type="date" />
             </div>
           </div>
           <div className="space-y-2">

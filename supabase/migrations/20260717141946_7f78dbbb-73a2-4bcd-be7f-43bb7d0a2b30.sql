@@ -1,1 +1,0 @@
-CREATE POLICY "Authenticated users can view manufacturers" ON public.part_manufacturers FOR SELECT TO authenticated USING (true);
